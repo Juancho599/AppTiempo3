@@ -1,0 +1,15 @@
+[Unit]
+Description=AppTiempo (Flask + gunicorn en Podman)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Contiene API_KEY=... (archivo 600, fuera del repositorio)
+EnvironmentFile=/etc/app-tiempo.env
+ExecStart=/usr/bin/podman run --rm --replace --name app-tiempo -p 5000:5000 -e API_KEY localhost/app-tiempo:latest
+ExecStop=/usr/bin/podman stop -t 10 app-tiempo
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
